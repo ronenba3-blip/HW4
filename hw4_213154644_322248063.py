@@ -488,4 +488,3 @@ from math import atan2,sin,cos,pi,gcd
 # print(coerce_apply('mul', Exponential(2, -4), ComplexRI(3, 4)))
 # print(coerce_apply('mul', Exponential(2, -4), Rational(1, 3)))
 
-#change
