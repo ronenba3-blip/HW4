@@ -298,7 +298,7 @@ from math import atan2,sin,cos,pi,gcd
 # print(C[ 'description' ]( ))
 
 #--------------------------------------------------------------------------------------------------------part4
-#
+
 # class ComplexRI(object):
 #     def __init__(self, real, imag):
 #         self.real = real
@@ -428,17 +428,62 @@ from math import atan2,sin,cos,pi,gcd
 #     ('add', ('exp', 'com')): add_exponential_and_complex,
 #     ('add', ('com', 'exp')): add_complex_and_exponential,
 # }
+# #
+# #
+# #
+# # print(apply('add', Exponential(2, -4), Rational(3, 4)))
+# #
+# # print(apply('add', Exponential(2, -4), ComplexRI(3, 4)))
+# #
+# # print(apply('add', Exponential(2, -4), Exponential(3, -5)))
+# #
+# # print(apply('mul', Exponential(2, -4), Exponential(3, -5)))
+# #
+# # print(apply('mul', Exponential(2, -4), ComplexMA(10, 1)))
+# #
+# # print(apply('mul', Exponential(2, -4), Rational(1, 3)))
+#
+# #--------------------------------------------------------------------------------------------------------part5
+#
+# def rational_to_complex(x):
+#     return ComplexRI(x.numer/x.denom, 0)
+#
+# def exponential_to_complex(x):
+#     return ComplexRI(x.base * (10 ** x.exp), 0)
+#
+# coercions = {
+#     ('rat', 'com'): rational_to_complex,
+#     ('exp', 'com'): exponential_to_complex,
+# }
 #
 #
+# def coerce_apply(operator_name, x, y):
+#     tx, ty = type_tag(x), type_tag(y)
 #
-# print(apply('add', Exponential(2, -4), Rational(3, 4)))
+#     if tx != 'com':
+#         x = coercions[(tx, 'com')](x)
+#         tx = 'com'
+#     if ty != 'com':
+#         y = coercions[(ty, 'com')](y)
+#         ty = 'com'
 #
-# print(apply('add', Exponential(2, -4), ComplexRI(3, 4)))
+#     key = (operator_name, 'com')
+#     return coerce_apply.implementations[key](x, y)
+
+
+# coerce_apply.implementations = {
+#     ('mul', 'com'): mul_complex,
+#     ('add', 'com'): add_complex,
+# }
 #
-# print(apply('add', Exponential(2, -4), Exponential(3, -5)))
+# coerce_apply.implementations = {
+#                 ('mul', 'com'):mul_complex,
+# 				('add', 'com'): add_complex,}
 #
-# print(apply('mul', Exponential(2, -4), Exponential(3, -5)))
-#
-# print(apply('mul', Exponential(2, -4), ComplexMA(10, 1)))
-#
-# print(apply('mul', Exponential(2, -4), Rational(1, 3)))
+# print(coerce_apply('add', Exponential(2, -4), Rational(3, 4)))
+# print(coerce_apply('add', Exponential(2, -4), ComplexRI(3, 4)))
+# print(coerce_apply('add', Exponential(2, -4), Exponential(3, -5)))
+# print(coerce_apply('mul', Exponential(2, -4), Exponential(3, -5)))
+# print(coerce_apply('mul', Exponential(2, -4), ComplexMA(10, 1)))
+# print(coerce_apply('mul', Exponential(2, -4), ComplexRI(3, 4)))
+# print(coerce_apply('mul', Exponential(2, -4), Rational(1, 3)))
